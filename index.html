@@ -1,14 +1,19 @@
-Happy New Year 2027
-Welcome
-Hello, 2027
-Something special is being prepared for you
-Before we begin
-What's your name?
-Open my surprise
-Skip
-Happy
-New Year
-for
-2027
-Sound on
-MADE BY NAK
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Letter from Santa</title>
+<style>html,body{margin:0;min-height:100%;background:#071326;color:#fff6e6;font:18px Georgia,serif}main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}p{opacity:.8} .spin{width:34px;height:34px;border:3px solid #ffffff33;border-top-color:#e9c47a;border-radius:50%;margin:20px auto;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style></head>
+<body><main><div><h2>🎄 Preparing Santa's surprise…</h2><div class="spin"></div><p>Please wait a moment.</p></div></main>
+<script>
+(async()=>{
+try{
+ const response=await fetch('./site.gz',{cache:'no-store'});
+ if(!response.ok) throw new Error('Could not load the animation file.');
+ const compressed=await response.arrayBuffer();
+ if(!('DecompressionStream' in window)) throw new Error('Please open this page in an updated Chrome browser.');
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const html=await new Response(stream).text();
+ document.open();document.write(html);document.close();
+}catch(error){
+ document.querySelector('main').innerHTML='<div><h2>Santa is almost here 🎅</h2><p>'+error.message+'</p><p>Please refresh this page or open it in Chrome.</p></div>';
+}
+})();
+</script></body></html>
